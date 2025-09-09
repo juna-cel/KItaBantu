@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Akun Saya</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    body {
+      background: #f5f5f5;
+      font-family: "Poppins", sans-serif;
+    }
+
+    .header {
+      background: #f78c8c;
+      color: white;
+      padding: 12px;
+      text-align: center;
+      font-weight: 600;
+      max-width: 420px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* Hero / ajakan login */
+    .hero-section {
+      background: linear-gradient(135deg, #f78c8c, #f8a5a5);
+      color: white;
+      text-align: center;
+      padding: 2rem 1rem 3rem;
+      border-bottom-left-radius: 20px;
+      border-bottom-right-radius: 20px;
+      max-width: 420px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .hero-section p {
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+      font-weight: 500;
+    }
+
+    .btn-login {
+      display: inline-block;
+      background: #fff;
+      color: #f78c8c;
+      padding: 10px 30px;
+      border-radius: 50px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .btn-login:hover {
+      background: #fceaea;
+      color: #f45c5c;
+    }
+
+    .link-register {
+      margin-top: 0.75rem;
+      font-size: 0.85rem;
+    }
+
+    .link-register a {
+      color: white;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    /* Menu Section */
+    .menu-section {
+      background: #fff;
+      border-radius: 20px 20px 0 0;
+      margin-top: -25px;
+      padding: 1rem;
+      max-width: 420px;
+      width: 100%;
+      min-height: 70vh;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .menu-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      border-bottom: 1px solid #eee;
+      color: #333;
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+
+    .menu-item:last-child {
+      border-bottom: none;
+    }
+
+    .menu-item i {
+      color: #f78c8c;
+      margin-right: 10px;
+      font-size: 1.2rem;
+    }
+
+    .banner {
+      border-radius: 12px;
+      text-align: center;
+      margin-top: 1rem;
+    }
+
+    .banner img {
+      max-width: 100%;
+      border-radius: 10px;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: #aaa;
+      margin-top: 1rem;
+    }
+
+    /* Bottom nav */
+    .bottom-nav {
+      border-radius: 50px;
+      width: 30%;
+      padding: 2px;
+      background: #fff;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+      margin: 0 auto 15px;
+    }
+
+    .nav-item { flex: 1; text-align: center; }
+    .nav-link {
+      color: #888;
+      font-size: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .nav-link.active {
+      background-color: #ff9ca0;
+      color: #fff !important;
+      border-radius: 50px;
+      margin: 5px;
+    }
+    .nav-link i { font-size:12px; margin-bottom: 3px; }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <div class="header">Akun Saya</div>
+
+  <!-- Hero Section -->
+  <div class="hero-section">
+    <p>Silahkan Masuk Dengan Akun Anda<br>Untuk Membantu di Kitabantu</p>
+    <a href="login.html" class="btn-login">Masuk Sekarang</a>
+    <div class="link-register">
+      Belum Punya Akun? <a href="register.html">Daftar</a>
+    </div>
+  </div>
+
+  <!-- Menu -->
+  <div class="menu-section">
+    <a href="pusat_bantuan.html" class="menu-item">
+      <div><i class="bi bi-question-circle"></i> Frequently Asked Questions</div>
+      <i class="bi bi-chevron-right"></i>
+    </a>
+    <a href="syarat_ketentuan.html" class="menu-item">
+      <div><i class="bi bi-book"></i> Syarat & Ketentuan</div>
+      <i class="bi bi-chevron-right"></i>
+    </a>
+    <a href="tentang_kita.html" class="menu-item">
+      <div><i class="bi bi-info-circle"></i> Tentang Kita Bantu</div>
+      <i class="bi bi-chevron-right"></i>
+    </a>
+
+    <!-- Banner -->
+    <div class="banner">
+      <img src="image/banner1.png" alt="Banner">
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">KitaBantu v1.0</div>
+  </div>
+
+  <!-- Navbar bawah -->
+  <body style="padding-bottom:80px;">
+  <nav class="navbar fixed-bottom">
+    <div class="container bottom-nav d-flex justify-content-around">
+      <div class="nav-item">
+        <a class="nav-link" href="#">
+          <i class="bi bi-house-fill"></i>
+          Home
+        </a>
+      </div>
+      <div class="nav-item">
+        <a class="nav-link" href="riwayat.html">
+          <i class="bi bi-receipt"></i>
+          Riwayat
+        </a>
+      </div>
+      <div class="nav-item">
+        <a class="nav-link active" href="akun.html">
+          <i class="bi bi-person-fill"></i>
+          Akun
+        </a>
+      </div>
+    </div>
+  </nav>
+</body>
+</html>

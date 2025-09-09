@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pembayaran - KitaBantu</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    body {
+      background: #f5f5f5;
+      font-family: "Poppins", sans-serif;
+    }
+    .wrapper {
+      background: #fff;
+      max-width: 420px;
+      width: 100%;
+      margin: 0 auto;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .header {
+      background: #f78c8c;
+      color: white;
+      padding: 10px;
+      font-weight: 600;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .btn-konfirmasi {
+      background: #f78c8c;
+      color: white;
+      border-radius: 30px;
+      padding: 12px;
+      font-weight: 600;
+      text-align: center;
+      margin: 20px;
+      display: block;
+    }
+    .btn-konfirmasi:hover {
+      background: #f56767;
+      color: white;
+    }
+    .amount-box {
+      font-size: 22px;
+      font-weight: 700;
+      color: #f78c8c;
+    }
+    .timer-box {
+      background: #f78c8c;
+      color: white;
+      text-align: center;
+      padding: 6px;
+      border-radius: 6px;
+      margin: 15px 0;
+      font-weight: 600;
+    }
+    .powered {
+      text-align: center;
+      font-size: 12px;
+      color: #888;
+      margin-top: 20px;
+    }
+    .powered img {
+      height: 35px;
+      margin-top: 5px;
+    }
+    .payment-method {
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+    .payment-header {
+      padding: 10px;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .payment-body {
+      display: none;
+      padding: 10px;
+      border-top: 1px solid #eee;
+      font-size: 14px;
+      color: #666;
+      text-align: center;
+    }
+    .payment-body img {
+      display: block;
+      margin: 10px auto;
+      max-height: 35px;
+    }
+    .payment-method.active .payment-body {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+
+    <!-- Header -->
+    <div class="header d-flex justify-content-between align-items-center">
+      <a href="konfirm_donasi.html" class="text-white"><i class="bi bi-arrow-left"></i></a>
+      <span>Pembayaran</span>
+      <span></span>
+    </div>
+
+    <!-- Content -->
+    <div class="content p-3">
+      <div class="amount-box mb-2" id="donasiAmount">Rp0</div>
+      <small class="text-muted">Order ID#IP-RB02344576</small>
+
+      <!-- Timer -->
+      <div class="timer-box">
+        Pilih dalam <span id="countdown">23:59:59</span>
+      </div>
+
+      <!-- Metode Pembayaran -->
+      <div class="payment-method">
+        <div class="payment-header">
+          <span>Virtual Account</span>
+          <i class="bi bi-chevron-down"></i>
+        </div>
+        <div class="payment-body">
+          <img src="image/bank.png" alt="VA">
+          Pilih salah satu bank untuk melakukan transfer menggunakan Virtual Account.
+        </div>
+      </div>
+
+      <div class="payment-method">
+        <div class="payment-header">
+          <span>GoPay / GoPay Later</span>
+          <i class="bi bi-chevron-down"></i>
+        </div>
+        <div class="payment-body">
+          <img src="image/qris_gopay.jpeg" alt="GoPay">
+          Scan QR atau gunakan aplikasi GoPay untuk melanjutkan pembayaran.
+        </div>
+      </div>
+
+      <div class="payment-method">
+        <div class="payment-header">
+          <span>QRIS</span>
+          <i class="bi bi-chevron-down"></i>
+        </div>
+        <div class="payment-body">
+          <img src="image/dana.jpeg" alt="QRIS">
+          Gunakan QRIS dengan aplikasi Dana, OVO, ShopeePay, atau aplikasi lain yang mendukung.
+        </div>
+      </div>
+
+      <!-- Powered by Midtrans -->
+      <div class="powered">
+        Powered by <br>
+        <img src="image/midtrans.png" alt="Midtrans">
+      </div>
+    </div>
+
+    <!-- Button -->
+    <a href="succes.html" class="btn-konfirmasi text-center">Konfirmasi</a>
+  </div>
+
+  <script>
+    // Ambil nominal dari localStorage
+    let donasi = localStorage.getItem("donasiAmount") || 0;
+
+    // Format ke Rupiah
+    function formatRupiah(angka) {
+      return "Rp" + angka.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    }
+
+    // Tampilkan di halaman
+    document.getElementById("donasiAmount").textContent = formatRupiah(donasi);
+
+    // Countdown 24 jam
+    let countdownEl = document.getElementById("countdown");
+    let timeLeft = 24 * 60 * 60; // 24 jam dalam detik
+
+    function updateCountdown() {
+      let hours = Math.floor(timeLeft / 3600);
+      let minutes = Math.floor((timeLeft % 3600) / 60);
+      let seconds = timeLeft % 60;
+
+      countdownEl.textContent =
+        String(hours).padStart(2, "0") + ":" +
+        String(minutes).padStart(2, "0") + ":" +
+        String(seconds).padStart(2, "0");
+
+      if (timeLeft > 0) {
+        timeLeft--;
+      }
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    // Toggle metode pembayaran
+    document.querySelectorAll(".payment-header").forEach(header => {
+      header.addEventListener("click", () => {
+        document.querySelectorAll(".payment-method").forEach(method => {
+          if (method.contains(header)) {
+            method.classList.toggle("active");
+          } else {
+            method.classList.remove("active");
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
